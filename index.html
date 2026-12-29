@@ -47,7 +47,7 @@ const dn=(d=now())=>Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()
 const pick=(a,o=0)=>a[mod(dn()-N0+o,a.length)],fastDay=()=>dn()-dn(new Date(2027,0,10));
 const verse=r=>`<blockquote>${e(D.V[r])}<br><small>${r} KJV</small></blockquote>`;
 const chk=(id,t)=>`<label class="check"><input type="checkbox" data-t="${id}" ${S.tick[id]?"checked":""}><span>${e(t)}</span></label>`;
-const pos=s=>`style="object-position:50% ${s===D.IMG.me?44:s===D.IMG.portrait?38:s===D.IMG.white?12:50}%"`;const locked=d=>!!((S.tick["d"+d+"f0"]&&S.tick["d"+d+"f1"])||(S.tick["d"+d+"r0"]&&S.tick["d"+d+"r1"]));const pic=v=>S.photo[v.id]||D.IMG[v.imgs[0]],count=(p,n)=>Array.from({length:n},(_,i)=>S.tick[p+i]).filter(Boolean).length;
+const pos=s=>`style="object-position:50% ${s===D.IMG.me?44:s===D.IMG.portrait?38:s===D.IMG.white?12:s===D.IMG.husband?10:50}%"`;const locked=d=>!!((S.tick["d"+d+"f0"]&&S.tick["d"+d+"f1"])||(S.tick["d"+d+"r0"]&&S.tick["d"+d+"r1"]));const pic=v=>S.photo[v.id]||D.IMG[v.imgs[0]],count=(p,n)=>Array.from({length:n},(_,i)=>S.tick[p+i]).filter(Boolean).length;
 function today(){const n=pick(D.name),f=fastDay(),d=iso(),
  days=new Set(Object.keys(S.tick).filter(k=>k.startsWith("d")&&S.tick[k]).map(k=>k.slice(1,11))).size;
  const tired=S.tired===d;

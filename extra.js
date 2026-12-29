@@ -57,7 +57,7 @@ function extra(a,b){const p=S.pr.find(x=>x.id===b.dataset.id);
  else if(a==="wall")board().then(c=>c.toBlob(async bl=>{const f=new File([bl],"It Is Mine 2027.jpg",{type:"image/jpeg"});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(x){}}else dl(bl,f.name,"image/jpeg")},"image/jpeg",.92));
  else return false;return true}
 // ---------- vision board ----------
-const FY={me:.52,portrait:.34,couple:.3,gym:.2,degree:.2,career:.2,joy:.4};
+const FY={me:.52,portrait:.34,husband:.04,marriage:.45,gym:.2,degree:.2,career:.2,joy:.4};
 async function board(){const c=document.createElement("canvas");c.width=1080;c.height=1920;const x=c.getContext("2d");x.textAlign="center";
  for(const[k,X,Y,w,h,t]of D.cells){let im;try{const u=S.photo[D.own[k]]||D.IMG[k],by=Uint8Array.from(atob(u.split(",")[1]),z=>z.charCodeAt(0));im=await createImageBitmap(new Blob([by],{type:"image/jpeg"}))}catch(z){continue}const s=Math.max(w/im.width,h/im.height),sw=w/s,sh=h/s;x.drawImage(im,(im.width-sw)/2,(im.height-sh)*(FY[k]??.5),sw,sh,X,Y,w,h);
   const g=x.createLinearGradient(0,Y+h*.45,0,Y+h);g.addColorStop(0,"#2a071600");g.addColorStop(1,"#2a0716d0");x.fillStyle=g;x.fillRect(X,Y,w,h);
